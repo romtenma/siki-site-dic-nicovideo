@@ -1,0 +1,48 @@
+{
+  "name": "siki-site-dic-nicovideo",
+  "version": "1.0.0",
+  "description": "Siki site plugin for ニコニコ大百科 (dic.nicovideo.jp)",
+  "private": true,
+  "main": "dist/index.js",
+  "license": "MIT",
+  "siki": {
+    "type": "site",
+    "id": "dic-nicovideo",
+    "apiVersion": 1,
+    "title": "ニコニコ大百科",
+    "description": "ニコニコ大百科の記事の掲示板を閲覧し、レスを書き込む。書き込みにはニコニコへのログインが必要",
+    "domains": [
+      "dic.nicovideo.jp"
+    ],
+    "login": [
+      {
+        "label": "ニコニコ",
+        "url": "https://account.nicovideo.jp/my/account",
+        "cookie": "user_session",
+        "cookieValue": "^\\w{10,}$"
+      }
+    ],
+    "post": {
+      "reply": true
+    },
+    "thread": {
+      "partial": true
+    },
+    "homepage": "https://dic.nicovideo.jp/",
+    "repository": "https://github.com/romtenma/siki-site-dic-nicovideo"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "validate": "npm run build && siki-site validate",
+    "pack": "npm run build && siki-site pack"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "siki-site-plugin-sdk": "file:./tools/siki-site-plugin-sdk",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
