@@ -18,7 +18,7 @@
 import type {
   BoardInfo, BoardRef, FetchResult, Post, PostContext, PostDraft, PostResult, SiteContext, SitePlugin,
   SiteRef, ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow,
-} from 'siki-site-plugin-sdk'
+} from '@romtenma/siki-site-plugin-sdk'
 
 export const HOST = 'dic.nicovideo.jp'
 const ORIGIN = `https://${HOST}`
